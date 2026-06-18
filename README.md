@@ -12,9 +12,12 @@ This repository is intentionally independent from the Ascend MindSpeed/mcore wor
 
 Use Python 3.10 or 3.11. The scripts intentionally reject Python 3.13 by default because current DeepSpeed/Transformers training stacks are much less predictable there.
 
-If your server's `python3` points to Python 3.13, set:
+By default the scripts use `uv` to install Python 3.10 and create `.venv`, so the server does not need a system `python3.10` command.
+
+If `uv` is unavailable, the bootstrap script installs it with the official installer. To disable `uv` and use a system Python instead, set:
 
 ```bash
+USE_UV=0
 PYTHON_BIN=python3.10
 ```
 

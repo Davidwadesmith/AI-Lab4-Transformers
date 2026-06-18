@@ -8,6 +8,18 @@ Transformers/Accelerate implementation for the OpenPangu lab notebooks:
 
 This repository is intentionally independent from the Ascend MindSpeed/mcore workflow. It targets a CUDA server such as `4 x RTX A6000 48GB`.
 
+## Python Version
+
+Use Python 3.10 or 3.11. The scripts intentionally reject Python 3.13 by default because current DeepSpeed/Transformers training stacks are much less predictable there.
+
+If your server's `python3` points to Python 3.13, set:
+
+```bash
+PYTHON_BIN=python3.10
+```
+
+in the env file, or replace it with `python3.11` if that is the available stable interpreter.
+
 ## Hardware Notes
 
 The SFT script defaults to conservative A6000 settings:
